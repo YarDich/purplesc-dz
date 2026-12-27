@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, model } from '@angular/core';
 
 export type InputType = 'text' | 'email' | 'password' | 'number';
 
@@ -8,12 +8,13 @@ export type InputType = 'text' | 'email' | 'password' | 'number';
   templateUrl: './password-input.component.html',
 })
 export class PasswordInputComponent {
-  @Input() value = '';
   @Input() placeholder = '';
   @Input() label = '';
   @Input() disabled = false;
 
   @Output() input = new EventEmitter<string>();
+
+  readonly value = model<string>();
 
   readonly isVisible = { value: false };
 
@@ -23,6 +24,7 @@ export class PasswordInputComponent {
 
   onInput(event: Event) {
     const target = event.target as HTMLInputElement;
+    this.value.set(target.value);
     this.input.emit(target.value);
   }
 }

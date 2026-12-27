@@ -19,6 +19,7 @@ export class PublicLayoutComponent {
   onPasswordInput(value: string) {
     this.password = value;
   }
+
   onSubmit(event: Event) {
     event.preventDefault();
     console.log('login:', this.login);

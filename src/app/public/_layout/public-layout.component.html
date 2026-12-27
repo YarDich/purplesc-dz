@@ -24,16 +24,14 @@
         <app-input
           label="Email"
           type="email"
-          [value]="login"
-          (input)="onLoginInput($event)"
+          [(value)]="login"
         ></app-input>
       </div>
 
       <div class="login__field">
         <app-password-input
           label="Пароль"
-          [value]="password"
-          (input)="onPasswordInput($event)"
+          [(value)]="password"
         ></app-password-input>
       </div>
 
