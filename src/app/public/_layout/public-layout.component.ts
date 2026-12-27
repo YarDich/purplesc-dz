@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ButtonComponent } from '../../shared/components/button/button.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 import { PasswordInputComponent } from '../../shared/components/password-input/password-input.component';
 
@@ -6,19 +7,11 @@ import { PasswordInputComponent } from '../../shared/components/password-input/p
   selector: 'app-public-layout',
   styleUrl: './public-layout.component.scss',
   templateUrl: './public-layout.component.html',
-  imports: [InputComponent, PasswordInputComponent],
+  imports: [InputComponent, PasswordInputComponent, ButtonComponent],
 })
 export class PublicLayoutComponent {
   login = '';
   password = '';
-
-  onLoginInput(value: string) {
-    this.login = value;
-  }
-
-  onPasswordInput(value: string) {
-    this.password = value;
-  }
 
   onSubmit(event: Event) {
     event.preventDefault();

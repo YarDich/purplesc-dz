@@ -1,48 +1,17 @@
 <section class="public-layout">
-  <aside class="public-layout__aside">
-    <div class="public-layout__brand">
-      <span class="public-layout__logo">FILMLY</span>
-      <p class="public-layout__tagline">Кино, которое смотрят с удовольствием</p>
-    </div>
-    <div class="public-layout__promo">
-      <h2 class="public-layout__promo-title">Новый сезон уже в эфире</h2>
-      <p class="public-layout__promo-text">
-        Разбираем лучшие фильмы и сериалы недели, чтобы вы не пропустили
-        главное.
-      </p>
-    </div>
-  </aside>
+  <div class="public-layout__inner">
+    <img class="public-layout__logo" src="assets/icons/logo.svg" alt="Filmly" />
 
-  <main class="public-layout__main">
+    <h1 class="public-layout__title">Вход</h1>
+
     <form class="login" (submit)="onSubmit($event)">
-      <h1 class="login__title">Вход в аккаунт</h1>
-      <p class="login__subtitle">
-        Войдите, чтобы сохранить список фильмов и продолжить просмотр.
-      </p>
+      <app-input placeholder="Email" type="email"></app-input>
 
-      <div class="login__field">
-        <app-input
-          label="Email"
-          type="email"
-          [(value)]="login"
-        ></app-input>
-      </div>
+      <app-password-input placeholder="Пароль"></app-password-input>
 
-      <div class="login__field">
-        <app-password-input
-          label="Пароль"
-          [(value)]="password"
-        ></app-password-input>
-      </div>
-
-      <button class="login__submit" type="submit" [disabled]="!login">
-        Войти
+      <button class="login__submit" type="submit">
+        <app-button text="Войти" type="submit"></app-button>
       </button>
-
-      <p class="login__hint">
-        Не нашли аккаунт? Напишите нам на
-        <a href="mailto:support@filmly.example">support@filmly.example</a>
-      </p>
     </form>
-  </main>
+  </div>
 </section>
