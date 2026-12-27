@@ -20,7 +20,12 @@
     <h1 class="public-layout__title">Вход</h1>
 
     <form class="login" (submit)="onSubmit($event)">
-      <app-input placeholder="Email" type="email" [(value)]="login"></app-input>
+      <app-input
+        placeholder="Email"
+        type="email"
+        iconSrc="./assets/icons/icon-user.svg"
+        [(value)]="login"
+      ></app-input>
 
       <app-password-input placeholder="Пароль" [(value)]="password"></app-password-input>
 

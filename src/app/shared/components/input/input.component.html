@@ -1,10 +1,12 @@
 <div class="input-field">
-  <img
-    class="input-field__icon"
-    src="./assets/icons/icon-user.svg"
-    alt=""
-    aria-hidden="true"
-  />
+  @if (iconSrc) {
+    <img
+      class="input-field__icon"
+      [src]="iconSrc"
+      alt=""
+      aria-hidden="true"
+    />
+  }
   <input
     class="input-field__control"
     type="{{ type }}"

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, model, signal } from '@angular/core';
+import { Component, Input, model, signal } from '@angular/core';
 
 @Component({
   selector: 'app-password-input',
@@ -9,8 +9,6 @@ export class PasswordInputComponent {
   @Input() placeholder = '';
   @Input() label = '';
   @Input() disabled = false;
-
-  @Output() input = new EventEmitter<string>();
 
   readonly value = model<string>('');
 
@@ -23,6 +21,5 @@ export class PasswordInputComponent {
   onInput(event: Event) {
     const target = event.target as HTMLInputElement;
     this.value.set(target.value);
-    this.input.emit(target.value);
   }
 }

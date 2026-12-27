@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, model } from '@angular/core';
+import { Component, Input, model } from '@angular/core';
 
 export type InputType = 'text' | 'email' | 'password' | 'number';
 
@@ -12,14 +12,12 @@ export class InputComponent {
   @Input() label = '';
   @Input() type: InputType = 'text';
   @Input() disabled = false;
-
-  @Output() input = new EventEmitter<string>();
+  @Input() iconSrc = '';
 
   readonly value = model<string>('');
 
   onInput(event: Event) {
     const target = event.target as HTMLInputElement;
     this.value.set(target.value);
-    this.input.emit(target.value);
   }
 }
