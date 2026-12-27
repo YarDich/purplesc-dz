@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, input, output } from '@angular/core';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
 
@@ -8,11 +8,11 @@ export type ButtonType = 'button' | 'submit' | 'reset';
   templateUrl: './button.component.html',
 })
 export class ButtonComponent {
-  @Input() text = '';
-  @Input() type: ButtonType = 'button';
-  @Input() disabled = false;
+  readonly text = input<string>('');
+  readonly type = input<ButtonType>('button');
+  readonly disabled = input<boolean>(false);
 
-  @Output() clicked = new EventEmitter<void>();
+  readonly clicked = output<void>();
 
   onClick() {
     this.clicked.emit();

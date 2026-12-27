@@ -1,4 +1,4 @@
-import { Component, Input, model, signal } from '@angular/core';
+import { Component, input, model, signal } from '@angular/core';
 
 @Component({
   selector: 'app-password-input',
@@ -6,9 +6,9 @@ import { Component, Input, model, signal } from '@angular/core';
   templateUrl: './password-input.component.html',
 })
 export class PasswordInputComponent {
-  @Input() placeholder = '';
-  @Input() label = '';
-  @Input() disabled = false;
+  readonly placeholder = input<string>('');
+  readonly label = input<string>('');
+  readonly disabled = input<boolean>(false);
 
   readonly value = model<string>('');
 

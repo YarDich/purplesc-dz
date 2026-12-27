@@ -1,4 +1,4 @@
-import { Component, Input, model } from '@angular/core';
+import { Component, inject, input, model, output, signal } from '@angular/core';
 
 export type InputType = 'text' | 'email' | 'password' | 'number';
 
@@ -8,11 +8,11 @@ export type InputType = 'text' | 'email' | 'password' | 'number';
   templateUrl: './input.component.html',
 })
 export class InputComponent {
-  @Input() placeholder = '';
-  @Input() label = '';
-  @Input() type: InputType = 'text';
-  @Input() disabled = false;
-  @Input() iconSrc = '';
+  readonly placeholder = input<string>('');
+  readonly label = input<string>('');
+  readonly type = input<InputType>('text');
+  readonly disabled = input<boolean>(false);
+  readonly iconSrc = input<string>('');
 
   readonly value = model<string>('');
 

@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject, input } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
-import { PRIVATE_MENU } from '../../constants/menu.const';
+import { IMenu } from '../../constants/menu.const';
 
 @Component({
   selector: 'app-menu',
@@ -10,11 +10,13 @@ import { PRIVATE_MENU } from '../../constants/menu.const';
   imports: [RouterLink, RouterLinkActive],
 })
 export class MenuComponent {
-  readonly menu = PRIVATE_MENU;
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
-  constructor(private readonly authService: AuthService) {}
+  readonly items = input.required<IMenu[]>();
 
-  logout() {
+  logout(): void {
     this.authService.logout();
+    this.router.navigate(['/public/log-in']);
   }
 }

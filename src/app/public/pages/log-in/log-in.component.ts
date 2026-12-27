@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
@@ -12,15 +12,13 @@ import { PasswordInputComponent } from '../../../shared/components/password-inpu
   imports: [InputComponent, PasswordInputComponent, ButtonComponent],
 })
 export class LogInComponent {
-  login = signal('');
-  password = signal('');
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
-  constructor(
-    private readonly authService: AuthService,
-    private readonly router: Router,
-  ) {}
+  readonly login = signal('');
+  readonly password = signal('');
 
-  onSubmit(event: Event) {
+  onSubmit(event: Event): void {
     event.preventDefault();
 
     if (this.login() && this.password()) {

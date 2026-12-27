@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MenuComponent } from '../components/menu/menu.component';
+import { PRIVATE_MENU } from '../constants/menu.const';
 
 @Component({
   selector: 'app-private-layout',
@@ -10,4 +11,5 @@ import { MenuComponent } from '../components/menu/menu.component';
 })
 export class PrivateLayoutComponent {
   protected readonly title = 'Filmly';
+  readonly menu = PRIVATE_MENU;
 }

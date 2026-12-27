@@ -11,6 +11,19 @@
     radial-gradient(ellipse 500px 350px at 10% 100%, rgba(36, 44, 72, 0.35), transparent 70%);
 }
 
+.public-layout__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.public-layout__logo-text {
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: 700;
+}
+
 .public-layout__inner {
   display: flex;
   flex-direction: column;

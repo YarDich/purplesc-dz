@@ -1,6 +1,6 @@
 <nav class="menu">
   <ul class="menu__list">
-    @for (item of menu; track item.link) {
+    @for (item of items(); track item.link) {
       <li>
         <a
           class="menu__link"
@@ -10,6 +10,9 @@
           {{ item.title }}
         </a>
       </li>
+      @if (item.icon) {
+        <img class="menu__icon" [src]="item.icon" alt="" aria-hidden="true" />
+      }
     }
   </ul>
 

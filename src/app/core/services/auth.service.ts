@@ -1,15 +1,12 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly _isAuth = signal<boolean>(Boolean(localStorage.getItem('token')));
   readonly isAuth = this._isAuth.asReadonly();
 
-  private readonly router = inject(Router);
-
-  login(email: string, password: string): boolean {
-    localStorage.setItem('token', JSON.stringify({ email, password }));
+  login(email: string, _password: string): boolean {
+    localStorage.setItem('token', JSON.stringify({ email }));
     this._isAuth.set(true);
     return true;
   }
@@ -17,6 +14,5 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     this._isAuth.set(false);
-    this.router.navigate(['/public/log-in']);
   }
 }
