@@ -14,11 +14,20 @@
 }
 
 .menu__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 8px 12px;
   color: #FFFFFF;
   text-decoration: none;
   border-left: 2px solid transparent;
+}
+
+.menu__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  flex-shrink: 0;
 }
 
 .menu__link:hover {

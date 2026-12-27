@@ -1,10 +1,18 @@
 export interface IMenu {
-  title: string;
+  title: string | null;
+  iconUrl: string;
   link: string;
-  icon?: string;
 }
 
 export const PRIVATE_MENU: IMenu[] = [
-  { title: 'Главная', link: '/private/home' },
-  { title: 'Избранное', link: '/private/favorites' },
+  {
+    title: 'Главная',
+    iconUrl: './assets/icons/icon-home.svg',
+    link: '/private/home',
+  },
+  {
+    title: 'Избранное',
+    iconUrl: './assets/icons/icon-favorite.svg',
+    link: '/private/favorites',
+  },
 ];

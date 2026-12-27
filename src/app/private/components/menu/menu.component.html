@@ -7,10 +7,12 @@
           routerLinkActive="is-active"
           [routerLink]="item.link"
         >
-          @if (item.icon) {
-            <img class="menu__icon" [src]="item.icon" alt="" aria-hidden="true" />
+          @if (item.iconUrl) {
+            <img class="menu__icon" [src]="item.iconUrl" alt="" aria-hidden="true" />
           }
-          <span>{{ item.title }}</span>
+          @if (item.title) {
+            <span>{{ item.title }}</span>
+          }
         </a>
       </li>
     }
