@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { PublicLayoutComponent } from './public/_layout/public-layout.component';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.component.scss',
-  templateUrl: './app.html',
+  templateUrl: './app.component.html',
+  imports: [PublicLayoutComponent],
 })
 export class App {
-  protected readonly title = signal('filmly');
+  protected readonly title = 'filmly';
 }

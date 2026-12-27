@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app.component';
+import { PublicLayoutComponent } from './public/_layout/public-layout.component';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -15,10 +16,15 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the public layout with the login form', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, filmly');
+
+    expect(compiled.querySelector('h1')).not.toBeNull();
+    expect(compiled.querySelector('app-public-layout')).toBeTruthy();
+    expect(compiled.querySelector('input[type="email"]')).toBeTruthy();
+    expect(compiled.querySelector('input[type="password"]')).toBeTruthy();
+    expect(compiled.querySelector('button[type="submit"]')).toBeTruthy();
   });
 });
