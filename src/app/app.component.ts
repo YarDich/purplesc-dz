@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { PublicLayoutComponent } from './public/_layout/public-layout.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
-  imports: [PublicLayoutComponent],
+  imports: [RouterOutlet],
 })
 export class App {
   protected readonly title = 'filmly';

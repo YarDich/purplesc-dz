@@ -1,0 +1,17 @@
+<nav class="menu">
+  <ul class="menu__list">
+    @for (item of menu; track item.link) {
+      <li>
+        <a
+          class="menu__link"
+          routerLinkActive="is-active"
+          [routerLink]="item.link"
+        >
+          {{ item.title }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button class="menu__logout" type="button" (click)="logout()">Выйти</button>
+</nav>

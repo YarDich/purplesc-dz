@@ -17,19 +17,6 @@
       <span class="public-layout__logo-text">Filmly</span>
     </div>
 
-    <h1 class="public-layout__title">Вход</h1>
-
-    <form class="login" (submit)="onSubmit($event)">
-      <app-input
-        placeholder="Email"
-        type="email"
-        iconSrc="./assets/icons/icon-user.svg"
-        [(value)]="login"
-      ></app-input>
-
-      <app-password-input placeholder="Пароль" [(value)]="password"></app-password-input>
-
-      <app-button class="login__submit" text="Войти" type="submit"></app-button>
-    </form>
+    <router-outlet></router-outlet>
   </div>
 </section>

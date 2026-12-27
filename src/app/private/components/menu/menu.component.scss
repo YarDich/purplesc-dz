@@ -1,0 +1,46 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 240px;
+  padding: 24px 16px;
+  color: #FFFFFF;
+}
+
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__link {
+  display: block;
+  padding: 8px 12px;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+
+.menu__link:hover {
+  background: rgba(216, 156, 0, 0.12);
+}
+
+.menu__link.is-active {
+  color: #D89C00;
+  border-left-color: #D89C00;
+  background: rgba(216, 156, 0, 0.12);
+}
+
+.menu__logout {
+  align-self: flex-start;
+  padding: 8px 12px;
+  color: #D89C00;
+  background: transparent;
+  border: 1px solid rgba(216, 156, 0, 0.5);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menu__logout:hover {
+  background: rgba(216, 156, 0, 0.15);
+}
