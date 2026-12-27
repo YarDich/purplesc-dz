@@ -1,8 +1,8 @@
 <button
   class="button"
-  type="{{ type }}"
-  [disabled]="disabled"
+  [type]="type()"
+  [disabled]="disabled()"
   (click)="onClick()"
 >
-  {{ text }}
+  {{ text() }}
 </button>
