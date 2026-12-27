@@ -1,13 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app.component';
-import { PublicLayoutComponent } from './public/_layout/public-layout.component';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.removeItem('token');
+
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes)],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -16,15 +20,15 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the public layout with the login form', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('should redirect unauthorized user and render login form', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/private/home');
+    harness.detectChanges();
 
-    expect(compiled.querySelector('h1')).not.toBeNull();
-    expect(compiled.querySelector('app-public-layout')).toBeTruthy();
-    expect(compiled.querySelector('input[type="email"]')).toBeTruthy();
-    expect(compiled.querySelector('input[type="password"]')).toBeTruthy();
-    expect(compiled.querySelector('button[type="submit"]')).toBeTruthy();
+    const compiled = harness.routeNativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Вход');
+    expect(compiled.querySelector('app-input')).toBeTruthy();
+    expect(compiled.querySelector('app-password-input')).toBeTruthy();
+    expect(compiled.querySelector('app-button')).toBeTruthy();
   });
 });

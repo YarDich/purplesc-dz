@@ -16,6 +16,7 @@ export const routes: Routes = [
     path: 'public',
     component: PublicLayoutComponent,
     canActivate: [publicGuard],
+    canActivateChild: [publicGuard],
     children: [
       { path: 'log-in', component: LogInComponent },
       { path: '', redirectTo: 'log-in', pathMatch: 'full' },
@@ -25,6 +26,7 @@ export const routes: Routes = [
     path: 'private',
     component: PrivateLayoutComponent,
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'favorites', component: FavoritesComponent },
