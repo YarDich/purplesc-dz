@@ -15,7 +15,7 @@ export class PublicLayoutComponent {
 
   onSubmit(event: Event) {
     event.preventDefault();
-    console.log('login:', this.login);
-    console.log('password:', this.password);
+    console.log('login:', this.login());
+    console.log('password:', this.password());
   }
 }
