@@ -41,13 +41,20 @@
   font-weight: 400;
   line-height: 1;
 
+  input:autofill,
+  input:autofill:hover,
+  input:autofill:focus,
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #1e2028 inset !important;
+    box-shadow: 0 0 0 1000px #1e2028 inset !important;
     -webkit-text-fill-color: #ffffff !important;
-    caret-color: #ffffff;
-    transition: background-color 99999s ease-in-out 0s;
+    color: #ffffff !important;
+    caret-color: #ffffff !important;
+    background-clip: content-box !important;
+    transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s !important;
   }
 
   &::placeholder {
