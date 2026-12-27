@@ -1,24 +1,35 @@
-.button {
-  min-width: 124px;
-  height: 44px;
-  padding: 0 32px;
+:host {
+  background: transparent;
   border: none;
-  border-radius: 12px;
-  background-color: #E6A800;
-  color: #111319;
+  outline: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button {
+  width: 140px;
+  min-width: 140px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background-color: #D89C00;
+  color: #FFFFFF;
+  font-family: 'Open Sans', sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease,
+  transition: background-color 0.15s ease, border-color 0.15s ease,
     transform 0.1s ease;
 
   &:hover:not(:disabled) {
-    background-color: #F5B800;
+    background-color: #E5A600;
   }
 
   &:active:not(:disabled) {
-    background-color: #CC9500;
+    background-color: #C89400;
   }
 
   &:disabled {
@@ -27,4 +38,26 @@
     cursor: not-allowed;
     opacity: 0.6;
   }
+}
+
+/* Figma: stroke = linear-gradient(133deg, rgba(255,255,255,.08) 1%,
+   rgba(255,255,255,.04) 48%, rgba(255,255,255,.08) 100%) */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    133deg,
+    rgba(255, 255, 255, 0.08) 1%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }

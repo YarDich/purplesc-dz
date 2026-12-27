@@ -15,7 +15,7 @@ export class InputComponent {
 
   @Output() input = new EventEmitter<string>();
 
-  readonly value = model<string>();
+  readonly value = model<string>('');
 
   onInput(event: Event) {
     const target = event.target as HTMLInputElement;

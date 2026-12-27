@@ -19,8 +19,9 @@
 }
 
 .public-layout__logo {
-  width: 34px;
-  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 32px;
 }
 
@@ -40,6 +41,11 @@
 
 .login__submit {
   margin-top: 14px;
+  background: transparent;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  justify-content: center;
 }
 
 @media (max-width: 480px) {
