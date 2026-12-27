@@ -20,13 +20,11 @@
     <h1 class="public-layout__title">Вход</h1>
 
     <form class="login" (submit)="onSubmit($event)">
-      <app-input placeholder="Email" type="email"></app-input>
+      <app-input placeholder="Email" type="email" [(value)]="login"></app-input>
 
-      <app-password-input placeholder="Пароль"></app-password-input>
+      <app-password-input placeholder="Пароль" [(value)]="password"></app-password-input>
 
-      <button class="login__submit" type="submit">
-        <app-button text="Войти" type="submit"></app-button>
-      </button>
+      <app-button class="login__submit" text="Войти" type="submit"></app-button>
     </form>
   </div>
 </section>

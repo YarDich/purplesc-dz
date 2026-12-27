@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 import { PasswordInputComponent } from '../../shared/components/password-input/password-input.component';
@@ -10,8 +10,8 @@ import { PasswordInputComponent } from '../../shared/components/password-input/p
   imports: [InputComponent, PasswordInputComponent, ButtonComponent],
 })
 export class PublicLayoutComponent {
-  login = '';
-  password = '';
+  login = signal('');
+  password = signal('');
 
   onSubmit(event: Event) {
     event.preventDefault();
