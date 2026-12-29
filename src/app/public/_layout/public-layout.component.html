@@ -1,0 +1,22 @@
+<section class="public-layout">
+  <div class="public-layout__glows" aria-hidden="true">
+    <span class="public-layout__glow public-layout__glow--dark"></span>
+    <span class="public-layout__glow public-layout__glow--white"></span>
+    <span class="public-layout__glow public-layout__glow--white public-layout__glow--bottom"></span>
+    <span class="public-layout__glow public-layout__glow--solid"></span>
+  </div>
+
+  <div class="public-layout__inner">
+    <div class="public-layout__logo" role="img" aria-label="Filmly">
+      <img
+        class="public-layout__logo-mark"
+        src="./assets/icons/logo-filmly.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <span class="public-layout__logo-text">Filmly</span>
+    </div>
+
+    <router-outlet></router-outlet>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<nav class="menu">
+  <ul class="menu__list">
+    @for (item of items(); track item.link) {
+      <li>
+        <a
+          class="menu__link"
+          routerLinkActive="is-active"
+          [routerLink]="item.link"
+        >
+          @if (item.iconUrl) {
+            <img class="menu__icon" [src]="item.iconUrl" alt="" aria-hidden="true" />
+          }
+          @if (item.title) {
+            <span>{{ item.title }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button class="menu__logout" type="button" (click)="logout()">Выйти</button>
+</nav>

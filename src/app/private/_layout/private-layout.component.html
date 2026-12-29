@@ -1,0 +1,19 @@
+<div class="private-layout">
+<aside class="private-layout__sidebar">
+  <div class="private-layout__logo" role="img" aria-label="Filmly">
+    <img
+      class="private-layout__logo-mark"
+      src="./assets/icons/logo-filmly.svg"
+      alt=""
+      aria-hidden="true"
+    />
+    <span class="private-layout__logo-text">Filmly</span>
+  </div>
+
+  <app-menu [items]="menu"></app-menu>
+</aside>
+
+<main class="private-layout__main">
+  <router-outlet></router-outlet>
+</main>
+</div>
